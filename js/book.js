@@ -120,7 +120,7 @@
     if (state.size < 1 || state.size > maxSize()) { showError('Please choose a group size that fits the slots left.'); return; }
 
     const button = document.getElementById('book-submit');
-    button.disabled = true;                              // stops a double click from booking twice
+    button.disabled = true;                              
     button.textContent = 'Submitting...';
     try {
       const result = await Api.createBooking({
@@ -134,7 +134,7 @@
     } catch (error) {
       if (error.status === 401) { location.href = 'login.html?next=' + encodeURIComponent('book.html' + location.search); return; }
       showError(error.message);
-      if (error.status === 409) { await loadDeparture(); }    // slots changed: refresh the numbers
+      if (error.status === 409) { await loadDeparture(); }    
       button.disabled = false;
       button.textContent = 'Submit booking';
     }

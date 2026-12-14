@@ -18,7 +18,7 @@
   const results = document.getElementById('catalog-results');
   const count = document.getElementById('result-count');
   const form = document.getElementById('filters');
-  let requestNumber = 0;          // lets us ignore an old answer that arrives late
+  let requestNumber = 0;          
 
   /* ---------- 1. FILTERS ---------- */
   function readFilters() {
@@ -79,7 +79,7 @@
 
     try {
       const data = await Api.packages(readFilters());
-      if (mine !== requestNumber) { return; }            // a newer search already started
+      if (mine !== requestNumber) { return; }            
       results.textContent = '';
       if (data.packages.length === 0) {
         UI.showState(results, 'empty', 'No packages match these filters. Try a different nation, month or budget.');

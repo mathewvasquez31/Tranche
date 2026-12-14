@@ -83,7 +83,6 @@
       String(date.getDate()).padStart(2, '0');
   }
 
-  // Seed data, same 7 packages as the nation pages. Departures are always in the future.
   function seedDb() {
     const now = new Date();
     const nextSaturday = addDays(now, ((6 - now.getDay() + 7) % 7) || 7);
@@ -129,7 +128,7 @@
   }
 
   function saveDb(db) {
-    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (error) { /* ignore */ }
+    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (error) { }
   }
 
   function currentUser(db) {
@@ -224,7 +223,7 @@
         });
         return pkg;
       });
-      // With a month or availability filter, hide packages that have no matching departure
+      
       if (filters.month || filters.available) {
         list = list.filter(function (pkg) { return pkg.departures.length > 0; });
       }
@@ -268,7 +267,7 @@
         payment_deadline: new Date(created.getTime() + PAYMENT_WINDOW_HOURS * 3600 * 1000).toISOString()
       };
       db.nextBooking += 1;
-      departure.booked += size;                 // slot decrement
+      departure.booked += size;                
       db.bookings.push(booking);
       saveDb(db);
       return { booking: bookingView(db, booking) };
@@ -346,14 +345,12 @@
 
   /* ---------- 1. SAFE ELEMENT BUILDER ---------- */
   // el('p', { class: 'note' }, 'Hello ', el('strong', {}, name))
-  // Strings become text nodes, so a name like "<img onerror=...>" is only ever shown as text.
   function el(tag, attributes) {
     const node = document.createElement(tag);
     Object.keys(attributes || {}).forEach(function (key) {
       if (attributes[key] === false || attributes[key] == null) { return; }
       node.setAttribute(key, attributes[key] === true ? '' : attributes[key]);
     });
-    // Children can be strings, elements, or arrays of them (for example from .map())
     const children = [].concat.apply([], Array.prototype.slice.call(arguments, 2));
     children.forEach(function (child) {
       if (child == null || child === false) { return; }
@@ -369,7 +366,7 @@
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-  // "2026-12-19" -> "Sat, Dec 19, 2026". Built from the parts, so time zones cannot shift the day.
+  // "2026-12-19" -> "Sat, Dec 19, 2026"
   function formatDate(iso) {
     const parts = String(iso).slice(0, 10).split('-').map(Number);
     const date = new Date(parts[0], parts[1] - 1, parts[2]);
@@ -416,7 +413,6 @@
   const NAME_PATTERN = /^[\p{L}][\p{L} .'\-]*$/u;
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-  // Each rule returns an error message, or '' when the value is fine
   const Validate = {
     name: function (value) {
       const text = value.trim();
@@ -454,7 +450,7 @@
     },
     idNumber: function (value) {
       const text = value.trim();
-      if (text === '') { return ''; }                     // optional
+      if (text === '') { return ''; }                     
       if (!/^[A-Za-z0-9\- ]{4,20}$/.test(text)) { return 'Use 4 to 20 letters, numbers, spaces or dashes.'; }
       return '';
     },
@@ -463,7 +459,6 @@
     }
   };
 
-  // Show a message under a field (the <p class="field-error"> is created if the HTML has none)
   function showError(field, message) {
     const holder = field.closest('.form-field') || field.parentElement;
     let box = holder.querySelector('.field-error');
@@ -561,7 +556,7 @@
   const hello = menu.querySelector('[data-account-hello]');
   const helloName = menu.querySelector('[data-account-name]');
 
-  // Puts the fixed dropdown right under the icon
+  // fixed dropdown 
   function place() {
     const r = button.getBoundingClientRect();
     dropdown.style.top = Math.round(r.bottom + 10) + 'px';

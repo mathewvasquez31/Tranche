@@ -15,7 +15,7 @@
 (function () {
   'use strict';
 
-  const DIRECTOR_HOME = 'director.html';        // change to Mathew's director page
+  const DIRECTOR_HOME = 'director.html';        
   const DEFAULT_HOME = 'catalog.html';
 
   const tabs = document.querySelectorAll('.pt-tab');
@@ -36,7 +36,7 @@
   }
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () { showTab(tab.id.replace('tab-', '')); });
-    tab.addEventListener('keydown', function (event) {       // arrow keys move between tabs
+    tab.addEventListener('keydown', function (event) {       
       if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
         const other = tab.id === 'tab-login' ? 'register' : 'login';
         showTab(other);
@@ -49,7 +49,7 @@
   function nextPage(user) {
     if (user.role === 'director') { return DIRECTOR_HOME; }
     const next = new URLSearchParams(location.search).get('next') || '';
-    // Only allow a plain page name like "book.html?departure=3" (stops redirects to other sites)
+    // (stops redirects to other sites)
     return /^[a-z0-9\-]+\.html(\?[A-Za-z0-9=&_\-]*)?$/.test(next) ? next : DEFAULT_HOME;
   }
 

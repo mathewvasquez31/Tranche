@@ -19,9 +19,9 @@
   const paxForm = document.getElementById('pax-form');
   const paxList = document.getElementById('pax-list');
   const paxError = document.getElementById('pax-error');
-  const timers = [];                      // countdown elements that are updated every second
+  const timers = [];                      
   let bookings = [];
-  let openBooking = null;                 // booking whose passengers are on screen
+  let openBooking = null;                 
   let passengers = [];
 
   /* ---------- 1. BOOKING CARDS ---------- */
@@ -118,7 +118,7 @@
   }
 
   function startEdit(passenger) {
-    paxForm.hidden = false;                          // the form may be hidden when the list is full
+    paxForm.hidden = false;                         
     paxForm.elements.id.value = passenger.id;
     nameField.value = passenger.full_name;
     birthField.value = passenger.birthdate;
