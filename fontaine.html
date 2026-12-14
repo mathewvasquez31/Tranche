@@ -16,10 +16,10 @@
       <img src="assets/homepage/teyvat_logo_light.png" alt="Celestia Travels and Tours logo" class="logo-img">
     </a>
 
-    <!-- NAVBAR MOBILE VIEW: hamburger toggle. -->
+    <!-- NAVBAR MOBILE VIEW: hamburger toggle. -->  
     <input type="checkbox" id="nav-check" class="nav-check" aria-label="Toggle navigation menu">
     <label for="nav-check" class="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
-    
+
     <nav class="nav" aria-label="Main">
       <a href="about.html">Home</a>
       <a href="#about">About</a>
@@ -28,8 +28,25 @@
       <a href="#contact">Contact</a>
     </nav>
 
-    <a href="#trip-status-modal" class="book-btn">Check Your Trip Status →</a>
 
+    <!-- ---------- PROFILE ICON ---------- -->
+  <div class="account-menu">
+
+    <button class="account-btn" type="button" aria-label="Account menu" aria-haspopup="true" aria-expanded="false" aria-controls="account-dropdown">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+    <circle cx="12" cy="8" r="4" />
+    <rect x="4" y="14" width="16" height="8" rx="8" />
+    </svg>
+    </button>
+
+    <div class="account-dropdown" id="account-dropdown" hidden>
+    <p class="account-hello" data-account-hello hidden>Signed in as <strong data-account-name></strong></p>
+    <a href="#trip-status-modal">Check Your Trip Status</a>
+    <a href="login.html" data-account-login>Log in</a>
+    <a href="my-bookings.html" data-account-profile hidden>View profile</a>
+    <button type="button" class="account-logout" data-account-logout hidden>Log out</button>
+    </div>
+  </div>
   </header>
 
   <main class="nation-page theme-fontaine">
@@ -175,5 +192,7 @@
     
   </footer>
 
+  <script src="js/api.js"></script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>

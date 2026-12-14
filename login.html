@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sign in or create your Celestia customer account.">
+<title>Sign in | Celestia Travels and Tours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="booking-page portal-page">
+
+<!-- ---------- HEADER ---------- -->
+<header class="header">
+  <a href="about.html" class="logo">
+    <img src="assets/homepage/teyvat_logo_light.png" alt="Celestia Travels and Tours logo" class="logo-img">
+  </a>
+
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="nav" aria-label="Main">
+    <a href="about.html">Home</a>
+    <a href="catalog.html">Packages</a>
+    <a href="my-bookings.html">My Bookings</a>
+  </nav>
+
+  <a href="login.html" class="book-btn" data-logout hidden>Log out</a>
+</header>
+
+<main>
+
+  <!-- ---------- HERO ---------- -->
+  <section class="hero booking-hero" style="background-image: url('assets/booking page/hero-banner-booking.png');">
+    <div class="hero-content">
+      <p class="eyebrow">Traveler's Ledger</p>
+      <h1 class="hero-title">Welcome, traveler</h1>
+      <p class="hero-tagline">Sign in to browse packages and manage your bookings.</p>
+    </div>
+  </section>
+
+  <!-- ---------- SIGN IN / CREATE ACCOUNT ---------- -->
+  <section class="booking" id="account">
+    <div class="container pt-narrow">
+      <div class="booking-card">
+        <div class="booking-card-inner">
+
+          <div class="pt-tabs" role="tablist" aria-label="Account">
+            <button type="button" class="pt-tab is-active" role="tab" id="tab-login" aria-selected="true" aria-controls="panel-login">Sign in</button>
+            <button type="button" class="pt-tab" role="tab" id="tab-register" aria-selected="false" aria-controls="panel-register" tabindex="-1">Create account</button>
+          </div>
+
+          <!-- Sign in -->
+          <form class="pt-form" id="panel-login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+            <h2 class="booking-title">Sign in</h2>
+            <p class="pt-form-error" id="login-error" role="alert" hidden></p>
+            <div class="form-field">
+              <label for="login-email">Email Address <span class="required">*</span></label>
+              <input class="form-input" type="email" id="login-email" name="email" autocomplete="email" placeholder="Your Email Address" maxlength="100" required>
+            </div>
+            <div class="form-field">
+              <label for="login-password">Password <span class="required">*</span></label>
+              <input class="form-input" type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Your Password" required>
+            </div>
+            <button type="submit" class="btn btn-dark pt-submit">Sign in</button>
+          </form>
+
+          <!-- Create account -->
+          <form class="pt-form" id="panel-register" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+            <h2 class="booking-title">Create account</h2>
+            <p class="pt-form-error" id="register-error" role="alert" hidden></p>
+            <div class="form-field">
+              <label for="reg-name">Full Name <span class="required">*</span></label>
+              <input class="form-input" type="text" id="reg-name" name="name" autocomplete="name" placeholder="Your Full Name" maxlength="60" required>
+            </div>
+            <div class="form-field">
+              <label for="reg-email">Email Address <span class="required">*</span></label>
+              <input class="form-input" type="email" id="reg-email" name="email" autocomplete="email" placeholder="Your Email Address" maxlength="100" required>
+            </div>
+            <div class="form-field">
+              <label for="reg-password">Password <span class="required">*</span></label>
+              <input class="form-input" type="password" id="reg-password" name="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+              <p class="form-hint">Use at least 8 characters with letters and numbers.</p>
+            </div>
+            <button type="submit" class="btn btn-dark pt-submit">Create account</button>
+          </form>
+
+          <p class="pt-demo" id="demo-note" hidden>Demo mode. Try customer@example.com / Customer123</p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ---------- FOOTER ---------- -->
+<footer class="footer" id="footer">
+  <div class="footer-top">
+    <a href="about.html" class="logo">
+      <img src="assets/homepage/teyvat_logo_light.png" alt="Celestia Travels and Tours logo" class="logo-img footer-logo-img">
+    </a>
+    <div class="footer-info">
+      <p>Email: celestiatravelsandtours@gmail.com</p>
+      <p>Location: Celestia, Teyvat</p>
+    </div>
+  </div>
+  <p class="copyright">&copy; 2026 Celestia Travels and Tours. All rights reserved.</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
