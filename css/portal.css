@@ -1,0 +1,405 @@
+/* ============================================================================
+   CELESTIA PORTAL STYLES (Customer & Director Portals)
+   Extends css/styles.css tokens (--color-primary, --color-bg, --color-gold)
+   ============================================================================ */
+
+.portal-main {
+  flex: 1;
+  padding: 36px 0 64px;
+  background:
+    linear-gradient(rgba(251, 245, 233, 0.88), rgba(251, 245, 233, 0.92)),
+    url("../assets/homepage/genshin_background.png") center top / cover no-repeat;
+}
+
+.portal-container {
+  max-width: 1198px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.portal-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.portal-title {
+  margin: 4px 0 0;
+  font-family: var(--font-heading);
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--color-primary);
+}
+
+.portal-subtitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.portal-card {
+  background: var(--color-bg);
+  border: 2px solid var(--color-gold);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(20, 42, 59, 0.12);
+}
+
+.portal-card-white {
+  background: var(--color-white);
+  border: 1px solid rgba(194, 155, 75, 0.45);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.portal-section-title {
+  margin: 0 0 14px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  color: var(--color-primary);
+  border-bottom: 1px solid rgba(194, 155, 75, 0.45);
+  padding-bottom: 8px;
+}
+
+/* Empty States */
+.empty-state {
+  background: var(--color-white);
+  border: 1.5px dashed rgba(194, 155, 75, 0.65);
+  border-radius: 14px;
+  padding: 24px 20px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+.empty-state p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.empty-state p:last-child {
+  margin-bottom: 0;
+}
+
+/* Flash & Validation Alerts */
+.alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  border: 1px solid transparent;
+}
+.alert-success {
+  background: #E3F0E7;
+  color: #1F5B46;
+  border-color: rgba(47, 125, 98, 0.45);
+}
+.alert-error {
+  background: #FCECEB;
+  color: #8E2B1E;
+  border-color: rgba(182, 74, 58, 0.45);
+}
+.alert-warn {
+  background: #FBF3DC;
+  color: #7C5611;
+  border-color: rgba(197, 155, 56, 0.55);
+}
+.alert ul {
+  list-style: disc;
+  margin: 6px 0 0 18px;
+  padding: 0;
+}
+
+/* Inline field errors on light portal cards */
+.portal-card .field-error,
+.portal-card-white .field-error {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: #B64A3A;
+}
+
+.form-input[aria-invalid="true"] {
+  border-color: #B64A3A;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.kpi-card {
+  background: var(--color-white);
+  border: 2px solid var(--color-gold);
+  border-radius: 16px;
+  padding: 18px 16px;
+  box-shadow: 0 4px 14px rgba(20, 42, 59, 0.08);
+}
+.kpi-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+.kpi-value {
+  margin: 6px 0 0;
+  font-family: var(--font-heading);
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* Status Pills — distinct color per booking status & shared entity states */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-pending       { background: #F3DDA0; color: #7C5611; }
+.badge-awaiting      { background: #FFE6CC; color: #9A4A00; }
+.badge-review        { background: #DCEAF7; color: #1E4E79; }
+.badge-confirmed     { background: #E3F0E7; color: #24634D; }
+.badge-completed     { background: #243B53; color: #FFFFFF; }
+.badge-rejected      { background: #FCECEB; color: #A63324; }
+.badge-expired       { background: #ECECEB; color: #5C636A; }
+.badge-cancelled     { background: #F2E9E4; color: #6B4E3D; }
+.badge-overdue       { background: #B64A3A; color: #FFFFFF; margin-left: 6px; }
+
+/* Countdown Display */
+.countdown-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+.countdown-text.is-urgent,
+.countdown-text.is-passed {
+  color: #B64A3A;
+}
+
+/* Tables & Horizontal Mobile Scroll */
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--color-white);
+  border: 1px solid rgba(194, 155, 75, 0.45);
+  border-radius: 14px;
+}
+.portal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.portal-table th,
+.portal-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(194, 155, 75, 0.25);
+  vertical-align: middle;
+}
+.portal-table th {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.portal-table th a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.portal-table tbody tr:hover {
+  background: rgba(251, 245, 233, 0.6);
+}
+.portal-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Filters & Forms */
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 18px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.passenger-block {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-gold);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.passenger-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(194, 155, 75, 0.35);
+}
+.passenger-block-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--color-primary);
+}
+.lead-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* Consistent Button Sizes */
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.btn-danger {
+  background: #B64A3A;
+  color: #FFFFFF;
+  border: 2px solid #8E2B1E;
+}
+.btn-danger:hover {
+  background: #96382A;
+}
+.btn-sm {
+  padding: 9px 18px;
+  font-size: 13px;
+}
+.btn-xs {
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+.nav a.is-active {
+  border-bottom-color: var(--color-gold);
+}
+
+.user-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-white);
+  font-size: 13px;
+}
+
+/* Responsive Breakpoints matching styles.css (1024px, 768px, 480px) */
+@media (max-width: 1024px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .portal-main {
+    padding: 24px 0 44px;
+  }
+  .portal-container {
+    padding: 0 18px;
+  }
+  .portal-card {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+  .portal-card-white {
+    padding: 14px 16px;
+  }
+  .portal-title {
+    font-size: 32px;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .booking-submit {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .booking-total {
+    text-align: left;
+  }
+  .user-nav-pill {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 6px 0 12px;
+  }
+  .nav-check:checked ~ .user-nav-pill {
+    display: flex;
+  }
+  .nav-check:checked ~ .user-nav-pill .book-btn {
+    display: inline-flex;
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0;
+  }
+  .portal-table {
+    min-width: 640px;
+  }
+}
+
+@media (max-width: 480px) {
+  .portal-container {
+    padding: 0 14px;
+  }
+  .portal-card {
+    padding: 16px 12px;
+  }
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .portal-title {
+    font-size: 28px;
+  }
+  .portal-section-title {
+    font-size: 21px;
+  }
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+  .action-row .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
