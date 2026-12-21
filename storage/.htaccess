@@ -1,0 +1,2 @@
+# Deny direct web access to storage logs
+Require all denied

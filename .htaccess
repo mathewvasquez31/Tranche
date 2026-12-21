@@ -1,0 +1,12 @@
+# Keep source, data and logs out of the browser, and never list folders.
+Options -Indexes
+
+<FilesMatch "\.(sql|md|log|env|ini|bak|lock|patch|sh)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(includes|config|sql|storage|tools)(/|$) - [F,L]
+    RewriteRule (^|/)\.git - [F,L]
+</IfModule>
