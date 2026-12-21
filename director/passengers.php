@@ -237,7 +237,7 @@ require __DIR__ . '/../includes/header.php';
                 <div class="action-row">
                   <a href="<?= e(url($redirectBack . $sep . 'edit_pax=' . (int) $px['PassengerID'])) ?>" class="btn btn-light btn-xs">Edit</a>
                   <?php if ($canDelete): ?>
-                    <form method="post" action="<?= e(url($redirectBack)) ?>" style="display: inline-flex; gap: 6px; align-items: center;" onsubmit="return confirm('Remove this passenger and recalculate the booking invoice?');">
+                    <form method="post" action="<?= e(url($redirectBack)) ?>" style="display: inline-flex; gap: 6px; align-items: center;" data-confirm="Remove this passenger and recalculate the booking invoice?" data-confirm-label="Remove">
                       <?= csrf_field() ?>
                       <input type="hidden" name="action" value="delete_passenger">
                       <input type="hidden" name="passenger_id" value="<?= e((string) $px['PassengerID']) ?>">

@@ -51,7 +51,7 @@ function get_pdo(): PDO
     $port    = !empty($env['DB_PORT']) ? $env['DB_PORT'] : (getenv('DB_PORT') ?: '3306');
     $dbName  = !empty($env['DB_NAME']) ? $env['DB_NAME'] : (getenv('DB_NAME') ?: 'celestia_travels');
     $user    = !empty($env['DB_USER']) ? $env['DB_USER'] : (getenv('DB_USER') ?: 'root');
-    $pass    = array_key_exists('DB_PASS', $env) ? $env['DB_PASS'] : (getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : '');
+    $pass    = array_key_exists('DB_PASS', $env) ? $env['DB_PASS'] : (getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : 'Wr@3t_Pl0tu1');
     $charset = 'utf8mb4';
 
     $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=%s', $host, $port, $dbName, $charset);

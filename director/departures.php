@@ -204,7 +204,7 @@ require __DIR__ . '/../includes/header.php';
                   <a href="<?= e(url('director/passengers.php?departure=' . (int) $d['DepartureID'])) ?>" class="btn btn-light btn-xs">Manifest</a>
                   <a href="<?= e(url('director/departures.php?edit=' . (int) $d['DepartureID'])) ?>" class="btn btn-light btn-xs">Edit</a>
                   <?php if ((int) $d['booking_count'] === 0): ?>
-                    <form method="post" action="<?= e(url('director/departures.php')) ?>" style="display: inline;" onsubmit="return confirm('Delete this departure and free its dates?');">
+                    <form method="post" action="<?= e(url('director/departures.php')) ?>" style="display: inline;" data-confirm="Delete this departure and free its dates?" data-confirm-label="Delete">
                       <?= csrf_field() ?>
                       <input type="hidden" name="action" value="delete">
                       <input type="hidden" name="departure_id" value="<?= e((string) $d['DepartureID']) ?>">

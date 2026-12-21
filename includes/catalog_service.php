@@ -18,7 +18,7 @@ const ALLOWED_INQUIRY_TYPES = [
 
 function get_all_nations(PDO $pdo): array
 {
-    return $pdo->query('SELECT NationID, NationName, Description, ImagePath FROM NATION ORDER BY NationID ASC')->fetchAll();
+    return $pdo->query('SELECT NationID, NationName, Description, ImagePath, Slug, ThemeColor, ElementIconPath FROM NATION ORDER BY NationID ASC')->fetchAll();
 }
 
 function get_published_faqs(PDO $pdo): array
@@ -300,6 +300,7 @@ function director_save_itinerary_lines(PDO $pdo, int $packageId, string $itinera
 
 function director_create_package(PDO $pdo, array $data): array
 {
+    $data = apply_package_image_fallback($pdo, $data);
     $val = validate_package_input($data);
     if (!empty($val['errors'])) {
         return ['ok' => false, 'errors' => $val['errors']];
@@ -333,6 +334,7 @@ function director_create_package(PDO $pdo, array $data): array
 
 function director_update_package(PDO $pdo, int $packageId, array $data): array
 {
+    $data = apply_package_image_fallback($pdo, $data);
     $val = validate_package_input($data);
     if (!empty($val['errors'])) {
         return ['ok' => false, 'errors' => $val['errors']];
@@ -1007,4 +1009,234 @@ function director_close_inquiry(PDO $pdo, int $inquiryId): array
         return ['ok' => false, 'errors' => ['Inquiry not found or already closed.']];
     }
     return ['ok' => true, 'message' => 'Inquiry marked Closed.'];
+}
+
+
+/* ============================================================================
+   CUSTOM NATIONS (template-driven pages: nation.php?slug=...)
+   ============================================================================ */
+
+const NATION_IMAGE_DIR = 'assets/nations';
+
+/** Link for a nation card: custom nations use the shared template, the original seven keep their own pages. */
+function nation_url(array $n): string
+{
+    if (!empty($n['Slug'])) {
+        return url('nation.php?slug=' . rawurlencode((string) $n['Slug']));
+    }
+    return url(strtolower((string) $n['NationName']) . '.php');
+}
+
+function get_nation_by_slug(PDO $pdo, string $slug): ?array
+{
+    $stmt = $pdo->prepare('SELECT * FROM NATION WHERE Slug = ? LIMIT 1');
+    $stmt->execute([$slug]);
+    return $stmt->fetch() ?: null;
+}
+
+function get_custom_nations(PDO $pdo): array
+{
+    return $pdo->query(
+        'SELECT n.NationID, n.NationName, n.Slug, n.ImagePath,
+                (SELECT COUNT(*) FROM TOURPACKAGE p WHERE p.NationID = n.NationID) AS package_count
+         FROM NATION n WHERE n.Slug IS NOT NULL ORDER BY n.NationID ASC'
+    )->fetchAll();
+}
+
+/** A blank package cover image falls back to the nation's own package photo (or its card image). */
+function apply_package_image_fallback(PDO $pdo, array $data): array
+{
+    if (trim((string) ($data['image_path'] ?? '')) !== '') {
+        return $data;
+    }
+    $nationId = filter_var($data['nation_id'] ?? '', FILTER_VALIDATE_INT);
+    if ($nationId === false) {
+        return $data;
+    }
+    $stmt = $pdo->prepare('SELECT COALESCE(PackagePhotoPath, ImagePath) FROM NATION WHERE NationID = ?');
+    $stmt->execute([$nationId]);
+    $path = $stmt->fetchColumn();
+    if ($path) {
+        $data['image_path'] = (string) $path;
+    }
+    return $data;
+}
+
+/**
+ * Validate and store one uploaded image under assets/nations/<slug>/.
+ * Returns [relativePath|null, errorMessage|null].
+ */
+function save_nation_image(array $file, string $slug, string $label, bool $required, string $base = NATION_IMAGE_DIR): array
+{
+    $code = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
+    if ($code === UPLOAD_ERR_NO_FILE) {
+        return $required ? [null, "{$label} is required."] : [null, null];
+    }
+    if ($code !== UPLOAD_ERR_OK || empty($file['tmp_name']) || !is_uploaded_file((string) $file['tmp_name'])) {
+        return [null, "{$label} could not be uploaded (max 5 MB)."];
+    }
+    $tmp  = (string) $file['tmp_name'];
+    $size = (int) ($file['size'] ?? 0);
+    if ($size <= 0 || $size > 5 * 1024 * 1024) {
+        return [null, "{$label} must be 5 MB or smaller."];
+    }
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($tmp);
+    $ext  = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$mime] ?? null;
+    if ($ext === null || @getimagesize($tmp) === false) {
+        return [null, "{$label} must be a JPG, PNG, or WEBP image."];
+    }
+    if (preg_match('/<\?(php|=)/i', (string) file_get_contents($tmp, false, null, 0, 5 * 1024 * 1024))) {
+        return [null, "{$label} contains unsafe content."];
+    }
+    $dir = dirname(__DIR__) . '/' . $base . ($slug !== '' ? '/' . $slug : '');
+    if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
+        return [null, "{$label} could not be saved."];
+    }
+    $name = preg_replace('/[^a-z0-9]+/', '-', strtolower($label)) . '-' . bin2hex(random_bytes(8)) . '.' . $ext;
+    if (!move_uploaded_file($tmp, $dir . '/' . $name)) {
+        return [null, "{$label} could not be saved."];
+    }
+    return [$base . ($slug !== '' ? '/' . $slug : '') . '/' . $name, null];
+}
+
+function remove_nation_image_folder(string $slug): void
+{
+    if (!preg_match('/^[a-z0-9-]{1,60}$/', $slug)) {
+        return;
+    }
+    $dir = dirname(__DIR__) . '/' . NATION_IMAGE_DIR . '/' . $slug;
+    if (!is_dir($dir)) {
+        return;
+    }
+    foreach (glob($dir . '/*') ?: [] as $f) {
+        if (is_file($f)) {
+            @unlink($f);
+        }
+    }
+    @rmdir($dir);
+}
+
+/** Director: add a new nation with its card, hero, featured-stop images and theme. */
+function director_create_nation(PDO $pdo, array $post, array $files): array
+{
+    $errors  = [];
+    $name    = trim((string) ($post['nation_name'] ?? ''));
+    $about   = trim((string) ($post['nation_about'] ?? ''));
+    $tagline = trim((string) ($post['nation_tagline'] ?? ''));
+    $color   = trim((string) ($post['nation_color'] ?? '#5B7DB1'));
+
+    if (mb_strlen($name, 'UTF-8') < 2 || mb_strlen($name, 'UTF-8') > 60 || !preg_match("/^[\p{L}\p{N}][\p{L}\p{N}\p{M} '\-]*$/u", $name)) {
+        $errors[] = 'Nation name must be 2 to 60 characters (letters, numbers, spaces, apostrophes or hyphens).';
+    }
+    $slug = trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower($name)), '-');
+    if ($slug === '' || strlen($slug) > 60) {
+        $errors[] = 'Nation name must contain letters or numbers (A-Z) so its page address can be created.';
+    }
+    $len = mb_strlen($about, 'UTF-8');
+    if ($len < 20 || $len > 1500) {
+        $errors[] = 'About text must be between 20 and 1500 characters.';
+    }
+    $tl = mb_strlen($tagline, 'UTF-8');
+    if ($tl < 3 || $tl > 150) {
+        $errors[] = 'Tagline must be between 3 and 150 characters.';
+    }
+    if (!preg_match('/^#[0-9A-Fa-f]{6}$/', $color)) {
+        $errors[] = 'Theme color must be a valid color.';
+    }
+    if (!$errors) {
+        $dup = $pdo->prepare('SELECT COUNT(*) FROM NATION WHERE NationName = ? OR Slug = ?');
+        $dup->execute([$name, $slug]);
+        if ((int) $dup->fetchColumn() > 0) {
+            $errors[] = 'A nation with this name already exists.';
+        }
+    }
+    $stopAlts = [];
+    for ($i = 1; $i <= 3; $i++) {
+        $alt = trim((string) ($post["stop_alt_{$i}"] ?? ''));
+        if (mb_strlen($alt, 'UTF-8') > 80) {
+            $errors[] = "Featured stop {$i} caption must be 80 characters or fewer.";
+        }
+        $stopAlts[$i] = $alt !== '' ? $alt : "Featured stop {$i}";
+    }
+    if ($errors) {
+        return ['ok' => false, 'errors' => $errors];
+    }
+
+    $specs = [
+        'card'    => ['Destination card image', true],
+        'hero'    => ['Hero banner image', true],
+        'stop_1'  => ['Featured stop 1 image', true],
+        'stop_2'  => ['Featured stop 2 image', true],
+        'stop_3'  => ['Featured stop 3 image', true],
+        'icon'    => ['Element icon', false],
+        'emblem'  => ['Emblem', false],
+        'stops_bg' => ['Featured stops background', false],
+    ];
+    $paths = [];
+    foreach ($specs as $key => [$label, $required]) {
+        [$path, $err] = save_nation_image($files[$key] ?? ['error' => UPLOAD_ERR_NO_FILE], $slug, $label, $required);
+        if ($err) {
+            $errors[] = $err;
+        }
+        $paths[$key] = $path;
+    }
+    if ($errors) {
+        remove_nation_image_folder($slug);
+        return ['ok' => false, 'errors' => $errors];
+    }
+
+    $stops = [];
+    for ($i = 1; $i <= 3; $i++) {
+        $stops[] = ['img' => $paths["stop_{$i}"], 'alt' => $stopAlts[$i]];
+    }
+    try {
+        $pdo->prepare(
+            'INSERT INTO NATION (NationName, Description, ImagePath, Slug, Tagline, ThemeColor, HeroImagePath, ElementIconPath, EmblemPath, StopsBgPath, StopImages)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        )->execute([
+            $name, $about, $paths['card'], $slug, $tagline, strtoupper($color), $paths['hero'], $paths['icon'], $paths['emblem'], $paths['stops_bg'],
+            json_encode($stops, JSON_UNESCAPED_SLASHES),
+        ]);
+    } catch (PDOException $ex) {
+        remove_nation_image_folder($slug);
+        error_log('create nation failed: ' . $ex->getMessage());
+        return ['ok' => false, 'errors' => ['The nation could not be saved. It may already exist.']];
+    }
+    return ['ok' => true, 'message' => "Nation \"{$name}\" created. It now appears in the catalog, destination cards and package form.", 'nation_id' => (int) $pdo->lastInsertId()];
+}
+
+/** Director: remove a custom nation that has no packages. The original seven cannot be removed. */
+function director_delete_nation(PDO $pdo, int $nationId): array
+{
+    $stmt = $pdo->prepare('SELECT NationName, Slug FROM NATION WHERE NationID = ?');
+    $stmt->execute([$nationId]);
+    $n = $stmt->fetch();
+    if (!$n) {
+        return ['ok' => false, 'errors' => ['Nation not found.']];
+    }
+    if (empty($n['Slug'])) {
+        return ['ok' => false, 'errors' => ['The original nations cannot be removed.']];
+    }
+    $cnt = $pdo->prepare('SELECT COUNT(*) FROM TOURPACKAGE WHERE NationID = ?');
+    $cnt->execute([$nationId]);
+    $c = (int) $cnt->fetchColumn();
+    if ($c > 0) {
+        return ['ok' => false, 'errors' => ["Cannot remove {$n['NationName']}: it still has {$c} package(s). Delete or move them first."]];
+    }
+    $pdo->prepare('DELETE FROM NATION WHERE NationID = ? AND Slug IS NOT NULL')->execute([$nationId]);
+    remove_nation_image_folder((string) $n['Slug']);
+    return ['ok' => true, 'message' => "Nation \"{$n['NationName']}\" removed."];
+}
+
+/** Turn $_FILES['nation_img'] (name[key], tmp_name[key], ...) into [key => file array]. */
+function nation_files(array $f): array
+{
+    $out = [];
+    foreach (array_keys((array) ($f['name'] ?? [])) as $k) {
+        $out[$k] = [
+            'name' => $f['name'][$k] ?? '', 'type' => $f['type'][$k] ?? '', 'tmp_name' => $f['tmp_name'][$k] ?? '',
+            'error' => $f['error'][$k] ?? UPLOAD_ERR_NO_FILE, 'size' => $f['size'][$k] ?? 0,
+        ];
+    }
+    return $out;
 }

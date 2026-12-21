@@ -27,7 +27,7 @@ require __DIR__ . '/includes/header.php';
   <div>
     <p class="eyebrow">Explore Teyvat</p>
     <h1 class="portal-title">Tour Package Catalog</h1>
-    <p class="portal-subtitle">Browse active curated tours across all seven nations. Filter by nation, budget, duration, departure month, or live slot availability.</p>
+    <p class="portal-subtitle">Browse active curated tours across every nation. Filter by nation, budget, duration, departure month, or live slot availability.</p>
   </div>
   <a href="<?= e(url('about.php#destinations')) ?>" class="btn btn-light">&larr; Nation Highlights</a>
 </div>

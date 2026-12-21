@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/security.php';
+
+send_security_headers();
 
 const SESSION_IDLE_TIMEOUT_SECONDS = 1800; // 30 minutes
 
@@ -23,6 +26,10 @@ function start_app_session(): void
     ]);
 
     session_start();
+
+    if (isset($_SESSION['user_id']) && !headers_sent()) {
+        header('Cache-Control: no-store'); // signed-in pages must not be reshown by the Back button after logout
+    }
 
     if (isset($_SESSION['user_id'])) {
         $now = time();

@@ -1,0 +1,10 @@
+diff a/director/booking_view.php b/director/booking_view.php	(rejected hunks)
+@@ -134,7 +134,7 @@
+         <?php endif; ?>
+       </p>
+       <?php if (!empty($booking['DueDate']) && strtotime((string) $booking['DueDate']) <= time()): ?>
+-      <form method="post" action="<?= e(url('director/booking_view.php?id=' . $bookingId)) ?>" onsubmit="return confirm('Mark this booking Expired, void its invoice, and free its slots?');">
++      <form method="post" action="<?= e(url('director/booking_view.php?id=' . $bookingId)) ?>" data-confirm="Mark this booking Expired, void its invoice, and free its slots?">
+         <?= csrf_field() ?>
+         <input type="hidden" name="action" value="mark_expired">
+         <button type="submit" class="btn btn-danger">Mark as Expired</button>

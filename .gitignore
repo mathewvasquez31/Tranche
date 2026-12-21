@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# login throttle counters
+storage/throttle/

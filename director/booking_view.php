@@ -113,7 +113,7 @@ require __DIR__ . '/../includes/header.php';
         <button type="submit" class="btn btn-dark">Approve &amp; Set Deadline</button>
       </form>
 
-      <form method="post" action="<?= e(url('director/booking_view.php?id=' . $bookingId)) ?>" class="portal-card-white" onsubmit="return confirm('Reject this booking and void its draft invoice?');">
+      <form method="post" action="<?= e(url('director/booking_view.php?id=' . $bookingId)) ?>" class="portal-card-white" data-confirm="Reject this booking and void its draft invoice?" data-confirm-label="Reject">
         <?= csrf_field() ?>
         <input type="hidden" name="action" value="reject">
         <h3 style="margin-top: 0;">Reject Request</h3>
@@ -310,7 +310,7 @@ require __DIR__ . '/../includes/header.php';
         </div>
 
         <?php if ($canDeletePax): ?>
-          <form method="post" action="<?= e(url('director/booking_view.php?id=' . $bookingId)) ?>" style="display: inline-flex; gap: 6px; align-items: center;" onsubmit="return confirm('Remove this passenger and recalculate invoice total?');">
+          <form method="post" action="<?= e(url('director/booking_view.php?id=' . $bookingId)) ?>" style="display: inline-flex; gap: 6px; align-items: center;" data-confirm="Remove this passenger and recalculate invoice total?" data-confirm-label="Remove">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="delete_passenger">
             <input type="hidden" name="passenger_id" value="<?= e((string) $px['PassengerID']) ?>">

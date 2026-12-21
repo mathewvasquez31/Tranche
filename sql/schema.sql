@@ -51,8 +51,18 @@ CREATE TABLE `NATION` (
   `NationName`  VARCHAR(60)  NOT NULL,
   `Description` TEXT         NOT NULL,
   `ImagePath`   VARCHAR(255) NOT NULL,
+  `Slug`             VARCHAR(60)  NULL DEFAULT NULL,
+  `Tagline`          VARCHAR(150) NULL DEFAULT NULL,
+  `ThemeColor`       CHAR(7)      NULL DEFAULT NULL,
+  `HeroImagePath`    VARCHAR(255) NULL DEFAULT NULL,
+  `ElementIconPath`  VARCHAR(255) NULL DEFAULT NULL,
+  `EmblemPath`       VARCHAR(255) NULL DEFAULT NULL,
+  `PackagePhotoPath` VARCHAR(255) NULL DEFAULT NULL,
+  `StopsBgPath`      VARCHAR(255) NULL DEFAULT NULL,
+  `StopImages`       TEXT         NULL DEFAULT NULL,
   PRIMARY KEY (`NationID`),
-  UNIQUE KEY `uk_nation_name` (`NationName`)
+  UNIQUE KEY `uk_nation_name` (`NationName`),
+  UNIQUE KEY `uk_nation_slug` (`Slug`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------------------------

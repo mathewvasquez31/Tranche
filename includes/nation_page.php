@@ -35,7 +35,7 @@ $isFullBleedPage = true;
 require __DIR__ . '/header.php';
 ?>
 
-  <div class="nation-page <?= e($nationConfig['theme_class']) ?>">
+  <div class="nation-page <?= e($nationConfig['theme_class']) ?>"<?= !empty($nationConfig['theme_style']) ? ' style="' . e($nationConfig['theme_style']) . '"' : '' ?>>
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="home" style="background-image: url('<?= e(url($nationConfig['hero_bg'])) ?>');">
@@ -76,6 +76,7 @@ require __DIR__ . '/header.php';
     </section>
 
     <!-- ============ TOUR PACKAGE ============ -->
+    <?php if ($pkg): ?>
     <section class="package" id="package">
       <div class="container">
         <div class="package-card">
@@ -110,18 +111,24 @@ require __DIR__ . '/header.php';
               <?php endforeach; ?>
             </ul>
 
-            <?php if ($pkg): ?>
-              <a href="<?= e(url('package.php?id=' . (int) $pkg['PackageID'])) ?>" class="btn btn-dark">Book Now! &rarr;</a>
-            <?php else: ?>
-              <p style="font-size: 13px; color: var(--color-text-muted); margin-bottom: 10px;">This package is currently inactive.</p>
-              <a href="<?= e(url('catalog.php')) ?>" class="btn btn-dark">Browse Active Packages &rarr;</a>
-            <?php endif; ?>
+            <a href="<?= e(url('package.php?id=' . (int) $pkg['PackageID'])) ?>" class="btn btn-dark">Book Now! &rarr;</a>
           </div>
 
           <img class="package-emblem" src="<?= e(url($nationConfig['emblem'])) ?>" alt="sigil" loading="lazy">
         </div>
       </div>
     </section>
+    <?php else: ?>
+    <section class="package" id="package">
+      <div class="container">
+        <div class="portal-card" style="text-align: center;">
+          <h2 class="package-title"><?= e($nationConfig['nation']) ?> tour packages are coming soon</h2>
+          <p class="muted">No tour package is available for this destination yet. Please check back later.</p>
+          <a href="<?= e(url('catalog.php')) ?>" class="btn btn-dark">Browse Available Packages &rarr;</a>
+        </div>
+      </div>
+    </section>
+    <?php endif; ?>
 
   </div>
 

@@ -210,7 +210,7 @@ require __DIR__ . '/../includes/header.php';
               <td>
                 <div class="action-row">
                   <a href="<?= e(url('director/booking_view.php?id=' . (int) $ub['BookingID'])) ?>" class="btn btn-light btn-xs">Details</a>
-                  <form method="post" action="<?= e(url('director/dashboard.php')) ?>" onsubmit="return confirm('Mark this booking Expired and free its slots?');">
+                  <form method="post" action="<?= e(url('director/dashboard.php')) ?>" data-confirm="Mark this booking Expired and free its slots?">
                     <?= csrf_field() ?>
                     <input type="hidden" name="action" value="mark_expired">
                     <input type="hidden" name="booking_id" value="<?= e((string) $ub['BookingID']) ?>">

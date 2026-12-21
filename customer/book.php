@@ -279,7 +279,7 @@ require __DIR__ . '/../includes/header.php';
       </div>
     </form>
 
-    <script>
+    <script nonce="<?= e(csp_nonce()) ?>">
     (function () {
       var unitPrice = <?= json_encode((float) $departure['PricePerPerson']) ?>;
       var maxSlots  = <?= json_encode((int) $departure['slots_left']) ?>;

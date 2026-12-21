@@ -47,13 +47,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Invalid email or password.';
     } else {
         $pdo = get_pdo();
+        $wait = login_locked_for($email);
         $stmt = $pdo->prepare('SELECT UserID, FullName, Email, MobileNumber, PasswordHash, Role FROM USER WHERE Email = ? LIMIT 1');
         $stmt->execute([$email]);
         $userRow = $stmt->fetch();
 
-        if (!$userRow || !password_verify($password, (string) $userRow['PasswordHash'])) {
+        if ($wait > 0) {
+            $errors[] = 'Too many failed attempts. Please try again in ' . (int) ceil($wait / 60) . ' minute(s).';
+        } elseif (!$userRow || !password_verify($password, (string) $userRow['PasswordHash'])) {
+            login_failed($email);
             $errors[] = 'Invalid email or password.';
         } else {
+            login_cleared($email);
             $pdo->prepare('UPDATE USER SET LastLogin = NOW() WHERE UserID = ?')->execute([(int) $userRow['UserID']]);
             login_user($userRow);
 

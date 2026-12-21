@@ -58,6 +58,19 @@ $activeUser      = $activeUser ?? current_user();
   <p class="copyright">&copy; 2026 Celestia Travels and Tours. All rights reserved.</p>
 </footer>
 
+<dialog id="confirm-dialog" class="nation-dialog confirm-dialog" aria-labelledby="confirm-title">
+  <div class="confirm-body">
+    <h2 id="confirm-title" class="portal-section-title">Please confirm</h2>
+    <p data-msg></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-light" data-cancel>Cancel</button>
+      <button type="button" class="btn btn-dark" data-ok>Confirm</button>
+    </div>
+  </div>
+</dialog>
+<script src="<?= e(url('js/confirm-dialog.js')) ?>" defer></script>
+<script src="<?= e(url('js/form-validate.js')) ?>" defer></script>
+<script src="<?= e(url('js/responsive-tables.js')) ?>" defer></script>
 <script src="<?= e(url('js/script.js')) ?>" defer></script>
 <script src="<?= e(url('js/countdown.js')) ?>" defer></script>
 </body>

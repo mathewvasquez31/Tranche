@@ -117,10 +117,19 @@ require __DIR__ . '/includes/header.php';
       <?php else: ?>
         <div class="nation-grid">
           <?php foreach ($nations as $n): ?>
-            <?php $slug = strtolower((string) $n['NationName']); ?>
-            <a href="<?= e(url($slug . '.php')) ?>" class="nation">
-              <img src="<?= e(url((string) $n['ImagePath'])) ?>" alt="<?= e($n['NationName']) ?>">
-            </a>
+            <?php if (empty($n['Slug'])): ?>
+              <a href="<?= e(nation_url($n)) ?>" class="nation">
+                <img src="<?= e(url((string) $n['ImagePath'])) ?>" alt="<?= e($n['NationName']) ?>">
+              </a>
+            <?php else: /* Director-created nation: same frame, emblem and name drawn from the uploaded photo */ ?>
+              <a href="<?= e(nation_url($n)) ?>" class="nation nation-custom"<?= preg_match('/^#[0-9A-Fa-f]{6}$/', (string) $n['ThemeColor']) ? ' style="--np: ' . e((string) $n['ThemeColor']) . ';"' : '' ?>>
+                <span class="nc-frame"><span class="nc-ring"><span class="nc-inner">
+                  <img class="nc-photo" src="<?= e(url((string) $n['ImagePath'])) ?>" alt="">
+                  <img class="nc-emblem" src="<?= e(url((string) ($n['ElementIconPath'] ?: 'assets/homepage/teyvat_logo_light_icon.png'))) ?>" alt="">
+                  <span class="nc-name"><?= e($n['NationName']) ?></span>
+                </span></span></span>
+              </a>
+            <?php endif; ?>
           <?php endforeach; ?>
         </div>
       <?php endif; ?>

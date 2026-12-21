@@ -133,7 +133,7 @@ require __DIR__ . '/../includes/header.php';
           </form>
           <div class="action-row">
             <button type="submit" form="<?= e($replyFormId) ?>" class="btn btn-dark btn-xs">Send Reply</button>
-            <form method="post" action="<?= e(url('director/inquiries.php' . ($statusFilter !== '' ? '?status=' . urlencode($statusFilter) : ''))) ?>" style="display: inline;" onsubmit="return confirm('Mark this inquiry Closed?');">
+            <form method="post" action="<?= e(url('director/inquiries.php' . ($statusFilter !== '' ? '?status=' . urlencode($statusFilter) : ''))) ?>" style="display: inline;" data-confirm="Mark this inquiry Closed?">
               <?= csrf_field() ?>
               <input type="hidden" name="action" value="close">
               <input type="hidden" name="inquiry_id" value="<?= e((string) $curInqId) ?>">
